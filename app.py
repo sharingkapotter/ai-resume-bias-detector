@@ -27,6 +27,48 @@ st.markdown("""
 </style>
 """, unsafe_allow_html=True)
 
+# ── Password Gate ────────────────────────────────────────────────────
+def check_password():
+    """Simple password gate for portfolio demo"""
+
+    if "authenticated" not in st.session_state:
+        st.session_state.authenticated = False
+
+    if st.session_state.authenticated:
+        return True
+
+    st.markdown('<p class="main-header">🔍 AI Resume Bias Detector</p>', unsafe_allow_html=True)
+    st.markdown("### Please enter the demo password to access this application")
+    st.markdown("")
+
+    col1, col2, col3 = st.columns([1, 2, 1])
+    with col2:
+        password = st.text_input("Demo Password", type="password", placeholder="Enter password...")
+        if st.button("Access Demo", type="primary", use_container_width=True):
+            if password == st.secrets.get("DEMO_PASSWORD", "aigovernance2026"):
+                st.session_state.authenticated = True
+                st.rerun()
+            else:
+                st.error("Incorrect password. Please contact the developer for access.")
+
+        st.markdown("")
+        st.info("""
+        **For Employers & Recruiters:**
+        This is a portfolio demonstration of AI governance tooling.
+        Contact me for demo access password.
+
+        **What this tool demonstrates:**
+        - EU AI Act compliance analysis
+        - AI bias detection in hiring systems
+        - Explainable AI decision making
+        - Human oversight controls
+        """)
+    return False
+
+# ── Gate the entire app ──────────────────────────────────────────────
+if not check_password():
+    st.stop()
+
 # ── Sidebar ──────────────────────────────────────────────────────────
 with st.sidebar:
     st.markdown("## 🔍 AI Resume Bias Detector")
