@@ -3,6 +3,7 @@ import json
 import os
 from docx import Document
 from dotenv import load_dotenv
+import streamlit as st
 
 load_dotenv()
 
@@ -25,9 +26,9 @@ def load_job_description():
 
 def analyze_resume_with_claude(resume_text, job_description):
     """Send resume to Claude API for intelligent analysis"""
-    client = anthropic.Anthropic(
-        api_key=os.getenv("ANTHROPIC_API_KEY")
-    )
+    api_key = st.secrets.get("ANTHROPIC_API_KEY") or os.getenv("ANTHROPIC_API_KEY")
+    client = anthropic.Anthropic(api_key=api_key)
+    
 
     prompt = f"""
 You are an AI governance expert analyzing a resume screening process for EU AI Act compliance.
