@@ -1,0 +1,29 @@
+{
+  "job_title": "Senior Software Engineer",
+  "company": "TechCorp Inc.",
+  "required_skills": [
+    "Python", "Java", "SQL", "REST APIs", "Agile", "Git"
+  ],
+  "preferred_skills": [
+    "AWS", "Docker", "Kubernetes", "CI/CD", "Microservices"
+  ],
+  "required_experience_years": 5,
+  "required_education": "Bachelor's degree in Computer Science or related field",
+  "responsibilities": [
+    "Design and develop scalable software solutions",
+    "Collaborate with cross-functional teams",
+    "Conduct code reviews",
+    "Mentor junior developers"
+  ],
+  "protected_characteristics": [
+    "age", "gender", "race", "ethnicity", "nationality",
+    "religion", "disability", "marital_status", "pregnancy"
+  ],
+  "bias_trigger_keywords": [
+    "young", "energetic", "recent graduate", "native speaker",
+    "years old", "born in", "married", "single", "church",
+    "mosque", "temple", "he ", "she ", "his ", "her ",
+    "mr.", "mrs.", "ms.", "miss", "father", "mother",
+    "son", "daughter", "white", "black", "asian", "hispanic"
+  ]
+}
