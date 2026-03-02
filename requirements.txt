@@ -1,0 +1,6 @@
+streamlit
+anthropic
+python-docx
+plotly
+pandas
+python-dotenv
